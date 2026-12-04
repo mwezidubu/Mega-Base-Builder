@@ -97,3 +97,13 @@ Palworld keeps its original saved-data keys, so bases saved before this change s
 
 ## Legal pages
 `about.html`, `terms.html` and `privacy.html` are written to cover any game. Each game's trademark notice comes from its pack and is listed in every page footer. Contact and takedown requests go to the project's GitHub issue tracker; change the link in those pages if you add an email address. These pages are a starting point and not legal advice.
+
+## Look and feel
+`theme.css` and `theme.js` hold the shared look: **Terminal** (dark: near-black with cyan and neon green, square panels, monospace type, status tags and log-style messages) and **Paper** (light: white, black and red). Every first visit starts in dark mode, whatever the device setting; the toggle remembers the visitor's choice in the browser. Links, buttons, tabs, cards and the palette animate on hover and focus, and all motion switches off for visitors who ask their device for reduced motion. The original Clover page has its own styles.
+
+## Moving to your own domain (megabasebuilder.com)
+1. Run `python3 tools/set-domain.py megabasebuilder.com` from the repository root. It updates the meta tags, sitemap and robots file and writes a `CNAME` file.
+2. At your domain registrar, add the DNS records GitHub lists under *Settings, Pages, Custom domain* (four `A` records for the apex domain and a `CNAME` for `www`). Turn on the registrar's domain privacy so your details are not public.
+3. In the repository, open *Settings, Pages*, enter the domain and tick *Enforce HTTPS* once it becomes available.
+4. Commit and push. Keep the old `github.io` address working for a while so existing links still lead somewhere.
+5. Optional: a free email forwarder such as Cloudflare Email Routing lets you publish `contact@megabasebuilder.com` and forward it to your own inbox, so your personal address does not appear on the site.

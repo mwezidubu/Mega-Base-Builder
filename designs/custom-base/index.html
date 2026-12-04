@@ -3,7 +3,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MegaBase Builder: Custom Base</title>
 <meta name="description" content="Custom Base: a free, unofficial base planner for games. Draw spaces on a grid, stack floors, place buildables, view the side and 3D. Plans stay in your browser.">
-<meta name="theme-color" content="#0a1219">
+<meta name="theme-color" content="#050709">
+<script src="../../theme.js"></script>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="MegaBase Builder"><meta property="og:title" content="MegaBase Builder: Custom Base">
@@ -11,15 +12,12 @@
 <meta property="og:url" content="https://mwezidubu.github.io/PalWorld/designs/custom-base/index.html"><meta property="og:image" content="https://mwezidubu.github.io/PalWorld/assets/social-preview.png">
 
 <style>
-:root{--bg:#0a1219;--bg2:#0e1822;--sf:#121f2b;--sf2:#182a39;--ink:#e8f1f5;--mu:#93aab6;--ln:#253b4b;--acc:#43d6c2;--onacc:#04202a;--gold:#ffcf4d;--mine:#ff9a4d;--breed:#ff6fa5;--cook:#4be38a;--stor:#6f9bff;--hub:#ffd23f;--rest:#c79bff;--walk:#4fe0d6;--earth:#b8924f;--other:#93aab6;--arch:#ffd23f;--bad:#ff7b80;box-sizing:border-box;color-scheme:dark}
-:root[data-theme="light"]{--bg:#eef4f2;--bg2:#e4edea;--sf:#ffffff;--sf2:#f3f8f6;--ink:#0b2630;--mu:#456068;--ln:#bcd0cc;--acc:#0b8a8f;--onacc:#ffffff;--gold:#a87000;--mine:#d9480f;--breed:#d1155f;--cook:#12922f;--stor:#2447d6;--hub:#d9a000;--rest:#7b3fb8;--walk:#0b8a8f;--earth:#8a6a3a;--other:#456068;--arch:#d9a000;--bad:#c0262d;color-scheme:light}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:radial-gradient(1100px 480px at 8% -8%,rgba(67,214,194,.10),transparent 60%),radial-gradient(900px 420px at 100% 0,rgba(111,155,255,.08),transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+body{margin:0;color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
 h1,h2,h3{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;line-height:1.15;font-weight:800;letter-spacing:-.01em}
 h1{font-size:clamp(1.3rem,3vw,1.8rem)}h1 span{color:var(--acc);font-weight:700}h2{font-size:1.1rem;margin-bottom:8px}h3{font-size:1rem;margin:14px 0 6px}
 .sitefoot{margin-top:22px;padding-top:12px;border-top:1px solid var(--ln);color:var(--mu);font-size:.82rem}.sitefoot p{margin:.25em 0}.sitefoot a{color:var(--mu)}
-.gamebadge{margin:4px 0 0;font-size:.82rem;color:var(--mu)}.gamebadge b{color:var(--ink)}.gamebadge a{color:var(--acc);margin-left:6px}
 .wrap{max-width:1640px;margin:auto;padding:12px 16px 48px}
 .back{margin:0 0 2px;font-weight:700;font-size:.82rem}.back a{color:var(--mu);text-decoration:none}.back a:hover{color:var(--acc)}
 .card{background:linear-gradient(180deg,var(--sf),var(--bg2));border:1px solid var(--ln);border-radius:14px;padding:14px;margin-bottom:14px;box-shadow:0 1px 0 rgba(255,255,255,.03) inset,0 8px 24px rgba(0,0,0,.18)}
@@ -30,7 +28,7 @@ button.b:hover,.seg button:hover,.chip:hover{border-color:var(--acc)}
 button.b:active,.seg button:active{transform:translateY(1px)}
 button.b[aria-pressed=true],.seg button[aria-pressed=true],.chip.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
 button:disabled{opacity:.4;cursor:default}
-button.danger{border-color:var(--bad);color:var(--bad)}button.danger:hover{background:rgba(255,123,128,.12)}
+button.danger{border-color:var(--bad);color:var(--bad)}
 .seg{display:inline-flex;gap:0;border:1px solid var(--ln);border-radius:10px;overflow:hidden;align-items:stretch}
 .seg button{border:0;border-radius:0;border-right:1px solid var(--ln)}.seg button:last-child{border-right:0}
 .seg .lbl{padding:6px 9px;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);align-self:center}
@@ -64,7 +62,7 @@ details.cat em{margin-left:auto;font-style:normal;font-size:.75rem;color:var(--m
 .items{display:flex;flex-direction:column;gap:2px;padding:0 0 8px 4px}
 .item{display:flex;align-items:center;gap:8px;text-align:left;font:inherit;font-size:.85rem;font-weight:600;color:var(--ink);background:transparent;border:1px solid transparent;border-radius:8px;padding:4px 8px;cursor:pointer}
 .item:hover{background:var(--sf2);border-color:var(--ln)}
-.item.on{background:rgba(67,214,194,.16);border-color:var(--acc)}
+
 .item .g{width:20px;text-align:center;flex:none;font-size:.95rem}
 .tb{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-end;margin-bottom:10px}
 #cvwrap{overflow:auto;max-height:74vh;border:1px solid var(--ln);border-radius:10px;background:var(--bg)}
@@ -113,7 +111,7 @@ th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--ln);vertical
 .kv{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ln);border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:700;background:var(--sf2)}
 .pill i{width:9px;height:9px;border-radius:3px;display:inline-block}
-.pill.bad{border-color:var(--bad);color:var(--bad)}.pill.good{border-color:var(--cook);color:var(--cook)}
+.pill.bad{border-color:var(--bad);color:var(--bad)}.pill.good{border-color:var(--ok);color:var(--ok)}
 kbd{font:700 .72rem ui-monospace,monospace;border:1px solid var(--ln);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--bg);color:var(--mu)}
 #prompt{border-color:var(--gold);border-width:2px}#prompt b{font-weight:800}
 #svwrap,#isowrap{overflow:auto;height:72vh;min-height:340px;border:1px solid var(--ln);border-radius:10px;background:var(--bg)}
@@ -127,10 +125,13 @@ kbd{font:700 .72rem ui-monospace,monospace;border:1px solid var(--ln);border-bot
 header.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:8px}
 @media(max-width:1280px){#v-plan.on{grid-template-columns:230px minmax(0,1fr)}#v-plan .rside{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}#v-plan .rside .card{margin-bottom:0}}
 @media(max-width:820px){#v-plan.on{grid-template-columns:1fr}.pane{position:static;max-height:46vh}}
-</style></head>
+</style>
+<link rel="stylesheet" href="../../theme.css">
+</head>
 <body><div class="wrap">
 <header class="top">
-<div><p class="back"><a href="../../index.html">&larr; All games and builders</a></p><h1>MegaBase Builder <span>Custom Base</span></h1><p class="gamebadge">Game: <b id="gameName"></b> <a href="../../index.html">Change game</a></p></div>
+<div><p class="back crumb"><a href="../../index.html">Root</a> / <a href="../../index.html" id="crumbGame">Game</a> / <span>Custom_Base</span></p><h1>MegaBase Builder <span>Custom Base</span></h1>
+<div class="statusbar" id="statusbar"><span class="stag ok">SYS: OK</span><span class="stag">GAME: <b id="gameName"></b></span><span class="stag" id="stGrid"></span><span class="stag" id="stFloors"></span><span class="stag" id="stObjs"></span><span class="stag">SAVE: THIS_BROWSER</span><span class="stag"><a href="../../index.html">CHANGE_GAME</a></span></div></div>
 </header>
 
 <div class="card" id="basebar">
@@ -145,7 +146,7 @@ header.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bo
 <button class="b" id="bRedo" type="button">Redo</button>
 <button class="b" id="bExp" type="button">Export</button>
 <button class="b" id="bImp" type="button">Import</button>
-<button class="b" id="themeB" type="button" aria-label="Switch between dark and light theme">Light mode</button>
+<button class="b" id="themeB" type="button" data-theme-toggle>Light mode</button>
 <input type="file" id="impFile" accept=".json,application/json" hidden>
 </div>
 <div id="newPanel" hidden>
@@ -1004,8 +1005,7 @@ document.addEventListener('keydown',e=>{
  if(k=='delete'||k=='backspace'){e.preventDefault();deleteMany(L.map(q=>({k:q.k,id:q.o.id})));return}
  const dx={arrowleft:-1,arrowright:1}[k]||0,dy={arrowup:-1,arrowdown:1}[k]||0;
  if(dx||dy){e.preventDefault();const b=B();const ddx=clamp(dx,-Math.min(...L.map(q=>q.o.x)),b.w-Math.max(...L.map(q=>q.o.x+(q.o.w||1)))),ddy=clamp(dy,-Math.min(...L.map(q=>q.o.y)),b.h-Math.max(...L.map(q=>q.o.y+(q.o.h||1))));edit(()=>{L.forEach(q=>{q.o.x+=ddx;q.o.y+=ddy})})}});
-$('#themeB').addEventListener('click',()=>{const r=document.documentElement,light=r.dataset.theme!='light';r.dataset.theme=light?'light':'dark';try{localStorage.setItem('megabase:theme',r.dataset.theme)}catch(e){}$('#themeB').textContent=light?'Dark mode':'Light mode'});
-(function(){let t='dark';try{t=localStorage.getItem('megabase:theme')||'dark'}catch(e){}document.documentElement.dataset.theme=t;$('#themeB').textContent=t=='light'?'Dark mode':'Light mode'})();
+document.addEventListener('mb-theme',()=>{try{renderPlanControls()}catch(e){}});
 
 /* ---------- 3D (isometric) view ---------- */
 let ISO=null;
@@ -1050,8 +1050,9 @@ $('#isoZi').addEventListener('click',()=>{U.iso.z=Math.min(6,U.iso.z*1.25);rende
 $('#iso').addEventListener('click',e=>{const r=e.target.closest('[data-room]');if(!r)return;const o=B().rooms.find(q=>q.id==r.dataset.room);if(o){U.floor=o.floor;setSel([{k:'room',id:o.id}]);renderAll()}});
 $('#isowrap').addEventListener('wheel',e=>{e.preventDefault();U.iso.z=clamp(U.iso.z*(e.deltaY<0?1.12:1/1.12),.4,6);renderIso()},{passive:false});
 
-function renderAll(){normSel();renderBar();renderPlanControls();renderPlan();renderProps();renderObjects();renderSummary();renderSide();renderIso();renderFloors();renderDims();renderOrder();renderPrompt();renderAlert()}
-$$('[data-vocab]').forEach(e=>e.textContent=V[e.dataset.vocab]);$('#gameName').textContent=GAME.name;$('#gameNotice').textContent=GAME.notice;document.title='MegaBase Builder: Custom Base ('+GAME.name+')';
+function renderStatus(){const b=B();$('#stGrid').textContent=`GRID: ${b.w}x${b.h}`;$('#stFloors').textContent=`FLOORS: ${b.floors.length}`;$('#stObjs').textContent=`OBJECTS: ${b.decor.length+b.rooms.length}`}
+function renderAll(){normSel();renderStatus();renderBar();renderPlanControls();renderPlan();renderProps();renderObjects();renderSummary();renderSide();renderIso();renderFloors();renderDims();renderOrder();renderPrompt();renderAlert()}
+$$('[data-vocab]').forEach(e=>e.textContent=V[e.dataset.vocab]);$('#gameName').textContent=GAME.name.toUpperCase().replace(/\s+/g,'_');$('#crumbGame').textContent=GAME.name.replace(/\s+/g,'_');$('#gameNotice').textContent=GAME.notice;document.title='MegaBase Builder: Custom Base ('+GAME.name+')';
 loadColors();load();fixFloor();fit();renderPalette();renderAll();
 </script>
 </body></html>
