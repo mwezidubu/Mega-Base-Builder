@@ -6,4 +6,5 @@
  document.querySelectorAll('[data-notices]').forEach(function(el){g.forEach(function(x){var li=document.createElement('li'),b=document.createElement('b');b.textContent=x.name+': ';li.append(b,document.createTextNode(x.notice));el.appendChild(li)})});
  var addr=['mwezidubu','gmail.com'].join('@');
  document.querySelectorAll('[data-contact]').forEach(function(a){a.href='mailto:'+addr;a.textContent=addr;a.removeAttribute('data-contact')});
+try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js')}catch(e){}
 })();

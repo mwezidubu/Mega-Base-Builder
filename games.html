@@ -1,0 +1,79 @@
+'<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Choose a game | MegaBase Builder</title>
+<meta name="description" content="Choose a game to see its base builders.">
+<meta name="theme-color" content="#050709">
+<script src="theme.js"></script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="MegaBase Builder">
+<meta property="og:title" content="Choose a game | MegaBase Builder">
+<meta property="og:description" content="Lay out your base tile by tile, stack floors, see it from the side and in 3D. Unofficial fan tool.">
+<meta property="og:url" content="https://mwezidubu.github.io/PalWorld/"><meta property="og:image" content="https://mwezidubu.github.io/PalWorld/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="site.css">
+<style>
+.wrap{max-width:1000px}
+.game{margin:30px 0 8px}
+.game h2{margin:0 0 6px;font-size:.95rem;color:var(--acc)}
+.game .owner{color:var(--mu);font-size:.95rem;margin:0 0 14px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;background:var(--sf);border:1px solid var(--bd);padding:18px;color:inherit;position:relative;overflow:hidden;box-shadow:var(--panel);transition:border-color .2s,transform .2s,box-shadow .25s}
+.card::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 40%,var(--hov) 50%,transparent 60%);transform:translateX(-120%);transition:transform .6s ease;pointer-events:none}
+.card:hover,.card:focus-visible{border-color:var(--acc);outline:none;transform:translateY(-3px);box-shadow:var(--fx)}
+.card:hover::before,.card:focus-visible::before{transform:translateX(120%)}
+.card h3{font-size:1rem;margin:0 0 6px;font-family:var(--mono);border:0;padding:0}
+.card h3::before{content:"$ ";color:var(--acc2)}
+.card p{margin:0 0 12px;color:var(--mu);flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tags span{border:1px solid var(--bd);padding:2px 9px;text-transform:uppercase;letter-spacing:.05em;font-size:.78rem;font-weight:700;font-family:var(--mono);transition:border-color .2s,color .2s}
+.card:hover .tags span{border-color:var(--acc);color:var(--acc)}
+.open{font-weight:800;color:var(--acc);font-family:var(--mono)}
+.open::after{content:" →";display:inline-block;transition:transform .2s}
+.card:hover .open::after{transform:translateX(6px)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.tile{font:inherit;text-align:left;cursor:pointer;color:var(--ink);background:var(--sf);border:1px solid var(--bd);padding:18px;box-shadow:var(--panel);transition:border-color .2s,transform .2s,box-shadow .25s;display:flex;flex-direction:column;gap:6px;min-height:44px}
+.tile:hover,.tile:focus-visible{border-color:var(--acc);transform:translateY(-3px);box-shadow:var(--fx);outline:none}
+.tile[aria-pressed=true]{border-color:var(--acc2);box-shadow:var(--fx)}
+.tile b{font:800 1.05rem var(--mono)}.tile b::before{content:"> ";color:var(--acc2)}
+.tile span{color:var(--mu)}.tile em{font:700 .78rem var(--mono);font-style:normal;color:var(--acc);text-transform:uppercase;letter-spacing:.05em;margin-top:auto;padding-top:6px}
+.sec h2{font-size:.95rem;color:var(--acc);margin:28px 0 12px}
+#builders{scroll-margin-top:12px}
+.empty{color:var(--mu);border:1px dashed var(--bd);padding:18px}
+.gamebox{border:1px solid var(--bd);background:var(--sf);padding:18px;margin-bottom:18px;box-shadow:var(--panel);scroll-margin-top:12px}.gamebox.on{border-color:var(--acc2)}.gamebox>h3{font:800 1.1rem var(--mono);margin:0 0 6px}.gamebox>h3::before{content:"> ";color:var(--acc2)}.gamebox .note{font-size:.85rem;margin:14px 0 0}
+</style></head>
+<body><div class="wrap">
+<nav class="site" aria-label="Site"><a class="brand" href="index.html">MegaBase Builder</a><a href="games.html" aria-current="page">Games</a><a href="about.html">About</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><button class="b" type="button" data-theme-toggle>Light mode</button></nav>
+<main>
+<h1>Choose a game</h1>
+<p class="lead mu">Every game has its own builders, because every game builds differently. Pick a builder under the game you want.</p>
+<section class="sec" aria-labelledby="gh"><h2 id="gh">Available games</h2><div id="games"></div></section>
+<noscript><p>This page needs JavaScript to list the games.</p></noscript>
+<p class="mu" style="margin-top:28px">Your plans are saved in your own browser only. They are not shared with anyone.</p>
+</main>
+<footer class="site"><p>MegaBase Builder is an unofficial, fan-made planning tool. It is not affiliated with, endorsed by or sponsored by any game publisher. Game names and marks belong to their owners.</p><ul data-notices style="padding-left:18px;margin:.4em 0"></ul><p><a href="about.html">About</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="https://github.com/mwezidubu/PalWorld/issues">Report a problem</a></p></footer>
+</div>
+<script src="games.js"></script>
+<script src="site.js"></script>
+<script>
+(function(){
+var G=window.MEGABASE_GAMES||[],root=document.getElementById('games');
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+G.forEach(function(g){
+ var sec=el('article','gamebox');sec.id=g.id;
+ sec.append(el('h3',0,g.name),el('p','mu',g.blurb||''));
+ var grid=el('div','grid');
+ (g.builders||[]).slice().sort(function(a,b){return String(b.added).localeCompare(String(a.added))}).forEach(function(d){
+  var a=el('a','card');a.href=d.path;
+  var tg=el('div','tags');(d.tags||[]).forEach(function(x){tg.appendChild(el('span',0,x))});
+  a.append(el('h3',0,d.name),el('p',0,d.summary),tg,el('div','open','Open builder'));grid.appendChild(a)});
+ sec.append(grid,el('p','mu note',g.notice||''));root.appendChild(sec)});
+function hl(){var id=decodeURIComponent(location.hash.slice(1)),e=id&&document.getElementById(id);[].forEach.call(root.children,function(x){x.classList.toggle('on',x===e)});if(e)e.scrollIntoView({block:'start'})}
+hl();window.addEventListener('hashchange',hl);
+})();
+</script></body></html>

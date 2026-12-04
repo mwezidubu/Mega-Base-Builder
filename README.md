@@ -107,3 +107,9 @@ Palworld keeps its original saved-data keys, so bases saved before this change s
 3. In the repository, open *Settings, Pages*, enter the domain and tick *Enforce HTTPS* once it becomes available.
 4. Commit and push. Keep the old `github.io` address working for a while so existing links still lead somewhere.
 5. Optional: a free email forwarder such as Cloudflare Email Routing lets you publish `contact@megabasebuilder.com` and forward it to your own inbox, so your personal address does not appear on the site.
+
+## Game picker and builders
+games.html has one "Available games" section. Each game from games.js is a box with its builders listed inside. Each builder is its own page with its own rules and UI; the registry only links to them. Deep link: games.html#<game id>.
+
+## Phones and offline
+The Custom Base builder supports touch (pinch, two-finger pan, bottom sheets). manifest.webmanifest and sw.js let phones add it to the home screen and reopen it offline (site files only, never your plans).
