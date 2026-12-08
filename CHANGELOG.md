@@ -2,6 +2,14 @@
 
 Newest first. Each entry lists what changed and the files touched, so it can be pasted into a commit message.
 
+## 2026-12-08 - Phase 3 UI feedback polish
+- Toast messages (theme.js `MBToast`, announced to screen readers) for New, Duplicate, Delete, Export, Import, Undo/Redo with nothing to do, and failed saves. Import errors no longer use browser pop-ups.
+- SAVE tag flashes "SAVED" on each autosave; GRID, FLOORS and OBJECTS tags pulse when they change.
+- Press feedback on buttons, cards and palette items; one consistent keyboard focus ring.
+- Respects reduced-motion.
+- Files changed: theme.css, theme.js, designs/custom-base/index.html, CHANGELOG.md
+- Unchanged: designs/4-in-1-clover/index.html
+
 ## 2026-12-04 - Game picker, touch and mobile support, offline cache
 - Home: "Open Custom Base" is now "Choose a game" and links to games.html. The About button is removed (top links stay). Added a "How it works" section.
 - New games.html: a single "Available games" section. Each game is a box with its builders listed inside it (no separate builders section). Deep link: games.html#palworld. Builders are listed from games.js, so each game's builders stay fully independent.
