@@ -157,7 +157,7 @@ header.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bo
 <body><div class="wrap">
 <header class="top">
 <div><p class="back crumb"><a href="../../index.html">Root</a> / <a href="../../index.html" id="crumbGame">Game</a> / <span>Custom_Base</span></p><h1>MegaBase Builder <span>Custom Base</span></h1>
-<div class="statusbar" id="statusbar"><span class="stag ok">SYS: OK</span><span class="stag">GAME: <b id="gameName"></b></span><span class="stag" id="stGrid"></span><span class="stag" id="stFloors"></span><span class="stag" id="stObjs"></span><span class="stag">SAVE: THIS_BROWSER</span><span class="stag"><a href="../../games.html">CHANGE_GAME</a></span></div></div>
+<div class="statusbar" id="statusbar"><span class="stag ok">SYS: OK</span><span class="stag">GAME: <b id="gameName"></b></span><span class="stag" id="stGrid"></span><span class="stag" id="stFloors"></span><span class="stag" id="stObjs"></span><span class="stag" id="stSave">SAVE: THIS_BROWSER</span><span class="stag"><a href="../../games.html">CHANGE_GAME</a></span></div></div>
 </header>
 
 <div class="card" id="basebar">
@@ -403,7 +403,7 @@ function load(){
  try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&r.bases)for(const id in r.bases){const b=sane(r.bases[id]);if(b){b.id=id;S.bases[id]=b}}if(r&&S.bases[r.cur])S.cur=r.cur}catch(e){}
  if(!Object.keys(S.bases).length){const b=mkBase('My first base',20,20);S.bases[b.id]=b}
  if(!S.cur||!S.bases[S.cur])S.cur=Object.keys(S.bases)[0]}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let svT=0;function save(){try{localStorage.setItem(KEY,JSON.stringify(S));const e=$('#stSave');e.textContent='SAVE: SAVED';e.classList.add('flash');clearTimeout(svT);svT=setTimeout(()=>{e.textContent='SAVE: THIS_BROWSER';e.classList.remove('flash')},1200)}catch(e){try{MBToast('Could not save. Browser storage may be full or blocked. Export your base to keep it.','bad')}catch(x){}}}
 const B=()=>S.bases[S.cur];
 const U={ms:[],hover:null,box:null,rot:0,q:'',openCat:{found:true},clip:null,iso:{rot:0,gap:1,items:true,z:1},tab:'plan',tool:'select',floor:null,sel:null,armed:'',zoom:24,fit:true,grid:true,ghost:true,tex:true,newType:'other',view:{axis:'front',slice:false,pos:0,show:'all',eq:false,vz:0,z:0},drag:null,sd:null,prompt:null,draft:null,hist:{u:[],r:[]}};
 const fl=(b,id)=>b.floors.find(f=>f.id===id);
@@ -417,8 +417,8 @@ function fit(){const b=B();U.zoom=clamp(Math.floor(620/Math.max(b.w,b.h)),4,40)}
 /* ---------- history and editing ---------- */
 function snap(){U.hist.u.push(JSON.stringify(B()));if(U.hist.u.length>60)U.hist.u.shift();U.hist.r=[]}
 function restore(js){const b=sane(JSON.parse(js));b.id=S.cur;S.bases[S.cur]=b;U.sel=null;U.ms=[];U.box=null;U.drag=null;U.sd=null;U.prompt=null;U.draft=null;fixFloor();save();renderAll()}
-function undo(){if(!U.hist.u.length)return;U.hist.r.push(JSON.stringify(B()));restore(U.hist.u.pop())}
-function redo(){if(!U.hist.r.length)return;U.hist.u.push(JSON.stringify(B()));restore(U.hist.r.pop())}
+function undo(){if(!U.hist.u.length){MBToast('Nothing to undo');return}U.hist.r.push(JSON.stringify(B()));restore(U.hist.u.pop())}
+function redo(){if(!U.hist.r.length){MBToast('Nothing to redo');return}U.hist.u.push(JSON.stringify(B()));restore(U.hist.r.pop())}
 function edit(fn){snap();fn(B());fixFloor();save();renderAll()}
 
 /* ---------- geometry ---------- */
@@ -1047,13 +1047,13 @@ $('#baseSel').addEventListener('change',e=>switchBase(e.target.value));
 $('#baseName').addEventListener('change',e=>{const v=e.target.value.trim();if(!v){e.target.value=B().name;return}edit(b=>{b.name=v.slice(0,60)})});
 $('#bNew').addEventListener('click',()=>{$('#newPanel').hidden=!$('#newPanel').hidden;$('#nName').value='New base '+(Object.keys(S.bases).length+1);$('#nName').focus()});
 $('#nCancel').addEventListener('click',()=>{$('#newPanel').hidden=true});
-$('#nGo').addEventListener('click',()=>{const b=mkBase(($('#nName').value.trim()||'New base').slice(0,60),num($('#nW').value,20),num($('#nH').value,20),$('#nMat').value);S.bases[b.id]=b;$('#newPanel').hidden=true;U.fit=true;switchBase(b.id)});
-$('#bDup').addEventListener('click',()=>{const c=sane(JSON.parse(JSON.stringify(B())));c.id=uid();c.name=(B().name+' copy').slice(0,60);S.bases[c.id]=c;switchBase(c.id)});
-$('#bDel').addEventListener('click',()=>{if(!confirm(`Delete "${B().name}"? This can't be undone. Export it first if you want a copy.`))return;delete S.bases[S.cur];if(!Object.keys(S.bases).length){const b=mkBase('My first base',20,20);S.bases[b.id]=b}switchBase(Object.keys(S.bases)[0])});
+$('#nGo').addEventListener('click',()=>{const b=mkBase(($('#nName').value.trim()||'New base').slice(0,60),num($('#nW').value,20),num($('#nH').value,20),$('#nMat').value);S.bases[b.id]=b;$('#newPanel').hidden=true;U.fit=true;switchBase(b.id);MBToast('Created '+b.name,'ok')});
+$('#bDup').addEventListener('click',()=>{const c=sane(JSON.parse(JSON.stringify(B())));c.id=uid();c.name=(B().name+' copy').slice(0,60);S.bases[c.id]=c;switchBase(c.id);MBToast('Duplicated as '+c.name,'ok')});
+$('#bDel').addEventListener('click',()=>{if(!confirm(`Delete "${B().name}"? This can't be undone. Export it first if you want a copy.`))return;delete S.bases[S.cur];if(!Object.keys(S.bases).length){const b=mkBase('My first base',20,20);S.bases[b.id]=b}switchBase(Object.keys(S.bases)[0]);MBToast('Base deleted')});
 $('#bUndo').addEventListener('click',undo);$('#bRedo').addEventListener('click',redo);
-$('#bExp').addEventListener('click',()=>{const b=B(),blob=new Blob([JSON.stringify({app:'megabase-builder:'+DESIGN.id,game:GID,version:1,base:b},null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(b.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'base')+'.megabase.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)});
+$('#bExp').addEventListener('click',()=>{const b=B(),blob=new Blob([JSON.stringify({app:'megabase-builder:'+DESIGN.id,game:GID,version:1,base:b},null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(b.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'base')+'.megabase.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);MBToast('Exported '+a.download,'ok')});
 $('#bImp').addEventListener('click',()=>$('#impFile').click());
-$('#impFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const o=JSON.parse(rd.result);if(o&&o.game&&o.game!=GID){alert('That file is a base for a different game ('+String(o.game).slice(0,30)+'). Open that game\'s builder to import it.');return}const b=sane(o&&o.base?o.base:o);if(!b)throw 0;b.id=uid();S.bases[b.id]=b;U.fit=true;switchBase(b.id)}catch(err){alert('That file is not a MegaBase Builder export.')}};rd.readAsText(f);e.target.value=''});
+$('#impFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const o=JSON.parse(rd.result);if(o&&o.game&&o.game!=GID){MBToast('That file is for a different game ('+String(o.game).slice(0,30)+'). Open that game\'s builder to import it.','bad');return}const b=sane(o&&o.base?o.base:o);if(!b)throw 0;b.id=uid();S.bases[b.id]=b;U.fit=true;switchBase(b.id);MBToast('Imported '+b.name,'ok')}catch(err){MBToast('That file is not a MegaBase Builder export.','bad')}};rd.readAsText(f);e.target.value=''});
 function showTab(t){U.tab=t;document.body.dataset.tab=t;closeSheets();$$('nav button').forEach(x=>x.setAttribute('aria-selected',x.dataset.v==t));$$('.view').forEach(v=>v.classList.toggle('on',v.id=='v-'+t))}
 $$('nav button').forEach(x=>x.addEventListener('click',()=>{showTab(x.dataset.v);if(x.dataset.v=='side')renderSide();if(x.dataset.v=='iso')renderIso()}));
 document.addEventListener('keydown',e=>{
@@ -1127,7 +1127,8 @@ $('#iso').addEventListener('click',e=>{const r=e.target.closest('[data-room]');i
  w.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true)})();
 $('#isowrap').addEventListener('wheel',e=>{e.preventDefault();U.iso.z=clamp(U.iso.z*(e.deltaY<0?1.12:1/1.12),.4,6);renderIso()},{passive:false});
 
-function renderStatus(){const b=B();$('#stGrid').textContent=`GRID: ${b.w}x${b.h}`;$('#stFloors').textContent=`FLOORS: ${b.floors.length}`;$('#stObjs').textContent=`OBJECTS: ${b.decor.length+b.rooms.length}`}
+function setStag(id,txt){const e=$(id);if(e.textContent==txt)return;const had=e.textContent;e.textContent=txt;if(had){e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}}
+function renderStatus(){const b=B();setStag('#stGrid',`GRID: ${b.w}x${b.h}`);setStag('#stFloors',`FLOORS: ${b.floors.length}`);setStag('#stObjs',`OBJECTS: ${b.decor.length+b.rooms.length}`)}
 function renderAll(){normSel();$('#mbInsp').classList.toggle('dot',!!(U.sel||U.ms.length));renderStatus();renderBar();renderPlanControls();renderPlan();renderProps();renderObjects();renderSummary();renderSide();renderIso();renderFloors();renderDims();renderOrder();renderPrompt();renderAlert()}
 try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('../../sw.js')}catch(e){}
 $$('[data-vocab]').forEach(e=>e.textContent=V[e.dataset.vocab]);$('#gameName').textContent=GAME.name.toUpperCase().replace(/\s+/g,'_');$('#crumbGame').textContent=GAME.name.replace(/\s+/g,'_');$('#crumbGame').href='../../games.html#'+GID;$('#gameNotice').textContent=GAME.notice;document.title='MegaBase Builder: Custom Base ('+GAME.name+')';

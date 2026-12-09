@@ -13,3 +13,11 @@
  d.dataset.theme=pref();
  document.addEventListener('DOMContentLoaded',function(){apply(d.dataset.theme,false);document.querySelectorAll('[data-theme-toggle]').forEach(function(b){b.addEventListener('click',function(){MBTheme.toggle()})})});
 })();
+
+/* Small status messages. MBToast("Saved", "ok"|"bad"|""), shown for a few seconds, announced to screen readers. */
+window.MBToast=function(msg,kind){try{
+ var h=document.getElementById('mb-toasts');
+ if(!h){h=document.createElement('div');h.id='mb-toasts';h.setAttribute('role','status');h.setAttribute('aria-live','polite');(document.body||document.documentElement).appendChild(h)}
+ var e=document.createElement('div');e.className='mb-toast '+(kind||'');e.textContent=msg;h.appendChild(e);
+ while(h.children.length>3)h.removeChild(h.firstChild);
+ setTimeout(function(){e.classList.add('out');setTimeout(function(){e.remove()},300)},3200)}catch(x){}};
