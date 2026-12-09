@@ -2,6 +2,14 @@
 
 Newest first. Each entry lists what changed and the files touched, so it can be pasted into a commit message.
 
+## 2026-12-08 - Phone layout: grid first; Buildables; Wooden default
+- Phones (820px and narrower): the plan grid fills the screen. Status tags, base controls, floor/grid options and copy/paste move into an Options sheet (bottom bar). The bottom bar now has Buildables, Rotate, Delete, Undo, Inspect, Options and stays available on every tab.
+- Grid fits the screen automatically (width and height) and refits on rotation and resize, until you zoom in yourself. Zoom range is now 2 to 40 so 100 x 100 fits a phone.
+- "Palette" is now "Buildables". Pal is the first list so the Palbox is the obvious first placement.
+- All Buildables lists start collapsed (Foundations no longer opens by default).
+- Default wall material is Wooden (new bases only; saved bases keep their material).
+- Files changed: designs/custom-base/index.html, games/palworld/pack.js, CHANGELOG.md
+
 ## 2026-12-08 - Phase 3 UI feedback polish
 - Toast messages (theme.js `MBToast`, announced to screen readers) for New, Duplicate, Delete, Export, Import, Undo/Redo with nothing to do, and failed saves. Import errors no longer use browser pop-ups.
 - SAVE tag flashes "SAVED" on each autosave; GRID, FLOORS and OBJECTS tags pulse when they change.
