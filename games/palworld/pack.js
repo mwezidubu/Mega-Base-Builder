@@ -11,7 +11,7 @@ P.palworld={
  vocab:{unit:'panel',units:'panels',workers:'Pals',worker:'Pal'},
  /* The one object the base is built around (checks and build radius use it). Set to null if a game has none. */
  anchor:{id:'palbox',cat:'pal',name:'Palbox',glyph:'📦',radiusLabel:'Palbox build radius (tiles, 0 = off)'},
- defaults:{floorHeight:6,mat:'glass',req:{minH:5,minSide:4,minStairW:3,minVoid:3,radius:0}},
+ defaults:{floorHeight:6,mat:'wood',req:{minH:5,minSide:4,minStairW:3,minVoid:3,radius:0}},
  /* Space types: [id, name, dark-theme colour, light-theme colour]. The last one should be a catch-all. */
  types:[
   ['mine','Mining & Crafting','#ff9a4d','#d9480f'],
@@ -26,8 +26,8 @@ P.palworld={
  ],
  /* Wall and structure sets: id:[name, unlock, main resource, colour, texture]. Textures: planks, brick, plate, glass, lattice, circuit, chevron, or leave off for plain. */
  materials:{wood:['Wooden','Lv 2','Wood','#8d5a2b','planks'],stone:['Stone','Lv 19','Stone','#8a96a0','brick'],metal:['Metal','Lv 30','Stone and Ingot','#5f86ad','plate'],glass:['Glass','Lv 45','Stone and Paldium Fragment','#2fc4f2','glass'],japanese:['Japanese-Style','Lv 49','Hardwood','#d0544a','lattice'],future:['Futuristic (Clean)','Lv 62','Polymer','#9a73e8','circuit'],ancient:['Ancient','Lv 67','Soralite Ingot','#d9a92f','chevron']},
- /* Palette categories: [id, name, colour, glyph]. The 'found' category holds the structure pieces generated from "structure" below. */
- categories:[['prod','Production','#ff9a4d','⚒️'],['pal','Pal','#ff6fa5','🐾'],['stor','Storage','#6f9bff','📦'],['food','Food','#4be38a','🍲'],['infra','Infrastructure','#c79bff','⚡'],['light','Lighting','#ffd23f','💡'],['found','Foundations','#4fe0d6','▦'],['def','Defenses','#ff7b80','🛡️'],['furn','Furniture','#d9a066','🪑'],['other','Other','#9fb3c8','✦'],['deco','Foliage and decor','#7bd88f','🌿']],
+ /* Buildables categories (shown in this order; Pal first so the Palbox is the obvious first placement): [id, name, colour, glyph]. The 'found' category holds the structure pieces generated from "structure" below. */
+ categories:[['pal','Pal','#ff6fa5','🐾'],['prod','Production','#ff9a4d','⚒️'],['stor','Storage','#6f9bff','📦'],['food','Food','#4be38a','🍲'],['infra','Infrastructure','#c79bff','⚡'],['light','Lighting','#ffd23f','💡'],['found','Foundations','#4fe0d6','▦'],['def','Defenses','#ff7b80','🛡️'],['furn','Furniture','#d9a066','🪑'],['other','Other','#9fb3c8','✦'],['deco','Foliage and decor','#7bd88f','🌿']],
  /* Items by category, separated by |. Footprints default to 1 x 1 and can be edited in the tool. */
  items:{
 prod:'Primitive Workbench|High-Quality Workbench|Advanced Workshop|Weapon Workbench|Pal Gear Workbench|Repair Bench|Drafting Table|Primitive Furnace|Improved Furnace|Electric Furnace|Gigantic Furnace|Medieval Medicine Workbench|Electric Medicine Workbench|Advanced Medicine Workbench|Sphere Workbench|Sphere Assembly Line|Sphere Assembly Line II|Advanced Sphere Assembly Line|Production Assembly Line|Production Assembly Line II|Weapon Assembly Line|Weapon Assembly Line II|Advanced Weapon Assembly Line|Gold Coin Assembly Line|Stone Pit|Logging Site|Logging Site II|Ore Mining Site|Ore Mining Site II|Coal Quarry|Sulfur Quarry|Pure Quartz Quarry|Hexolite Quartz Mine|Soralite Quarry|Crude Oil Extractor|High-Pressure Crude Oil Extractor|Crusher|Cryogenic Crusher|Mill|Fishing Pond|Large Fishing Pond|Ancient Workbench|Ancient Furnace|Ancient Material Synthesizer|Ancient Relic Recycler',
